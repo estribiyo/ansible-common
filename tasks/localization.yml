@@ -12,6 +12,10 @@
   get_url:
     url: "{{ kbd_tarball_url }}"
     dest: "/tmp/kbd-{{ kbd_version }}.tar.gz"
+  register: kbd_download
+  retries: 3
+  delay: 5
+  until: kbd_download is succeeded
   when: not keymaps_stat.stat.exists
 
 - name: Extract kbd tarball
@@ -19,7 +23,9 @@
     src: "/tmp/kbd-{{ kbd_version }}.tar.gz"
     dest: "/tmp/"
     remote_src: yes
-  when: not keymaps_stat.stat.exists
+  when:
+    - not keymaps_stat.stat.exists
+    - not ansible_check_mode
 
 - name: Copy keymaps from extracted directory to /usr/share/keymaps
   copy:
@@ -32,7 +38,9 @@
     validate: "test -d {{ item }}"
   with_fileglob:
     - "{{ kbd_extract_dir }}/data/keymaps/*"
-  when: not keymaps_stat.stat.exists
+  when:
+    - not keymaps_stat.stat.exists
+    - not ansible_check_mode
 
 - name: Set keymap using localectl
   command: localectl set-keymap "{{ common_keymap }}"
