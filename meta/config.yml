@@ -1,0 +1,25 @@
+version: 1
+sections:
+  - name: Sistema
+    help: Ajustes comunes de configuración del sistema.
+    fields:
+      - name: common_locale
+        label: Locale
+        type: string
+        help: "Locale del sistema, por ejemplo es_ES.UTF-8."
+      - name: common_timezone
+        label: Zona horaria
+        type: string
+        help: "Zona horaria del sistema, por ejemplo Europe/Madrid."
+      - name: common_keymap
+        label: Distribución de teclado
+        type: string
+        help: "Distribución de teclado de consola, por ejemplo es."
+      - name: common_fontface
+        label: Fuente de consola
+        type: string
+        help: "Fuente de consola, por ejemplo Terminus."
+      - name: common_disks
+        label: Discos a montar
+        type: list_of_dicts
+        help: Lista de discos/particiones que debe montar el rol.
