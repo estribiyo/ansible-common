@@ -35,9 +35,6 @@
     group: root
     mode: "0755"
     remote_src: yes
-    validate: "test -d {{ item }}"
-  with_fileglob:
-    - "{{ kbd_extract_dir }}/data/keymaps/*"
   when:
     - not keymaps_stat.stat.exists
     - not ansible_check_mode
