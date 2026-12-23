@@ -15,6 +15,10 @@ sections:
         label: Distribución de teclado
         type: string
         help: "Distribución de teclado de consola, por ejemplo es."
+      - name: common_hostname
+        label: Hostname
+        type: string
+        help: "Nombre de host para el sistema (por defecto usa el nombre del host del inventario/perfil; no usar IP)."
       - name: common_fontface
         label: Fuente de consola
         type: string
