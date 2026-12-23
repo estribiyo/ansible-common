@@ -40,4 +40,40 @@
 
 - name: Set hostname
   ansible.builtin.hostname:
-    name: "{{ ansible_host }}"
+    name: "{{ common_hostname }}"
+
+- name: Ensure coherence of /etc/hosts with hostname
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1\s+'
+    line: "127.0.1.1 {{ common_hostname }}"
+    insertafter: '^127\.0\.0\.1'
+    state: present
+
+- name: Get current hostname
+  ansible.builtin.command: hostname
+  register: current_hostname
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Verify hostname is correctly set
+  ansible.builtin.assert:
+    that:
+      - current_hostname.stdout | trim == common_hostname
+    fail_msg: "Hostname '{{ current_hostname.stdout | trim }}' does not match expected '{{ common_hostname }}'"
+    success_msg: "Hostname correctly set to '{{ common_hostname }}'"
+  when: not ansible_check_mode
+
+- name: Check local resolution of hostname
+  ansible.builtin.command: "getent hosts {{ common_hostname }}"
+  register: hostname_resolution
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Verify local resolution of hostname
+  ansible.builtin.assert:
+    that:
+      - hostname_resolution.rc == 0
+    fail_msg: "Failed to resolve hostname '{{ common_hostname }}' locally"
+    success_msg: "Hostname '{{ common_hostname }}' resolves successfully locally"
+  when: not ansible_check_mode

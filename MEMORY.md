@@ -6,7 +6,7 @@ Colección de roles Ansible `common` para configuración base de sistemas Linux 
 ## Alcance
 - **Localization:** locale, timezone, keymap, console-setup, fontface.
 - **Sistema:** hostname, aliases, mountpoints, paquetes básicos, console.
-- **Contrato `meta/config.yml`:** `common_locale`, `common_timezone`, `common_keymap`, `common_fontface`, `common_disks`.
+- **Contrato `meta/config.yml`:** `common_locale`, `common_timezone`, `common_keymap`, `common_fontface`, `common_disks`, `common_hostname`.
 - **NO incluye:** networking, firewall, DNS, NTP, usuarios, hardening.
 
 ## SPECs
@@ -18,5 +18,6 @@ Colección de roles Ansible `common` para configuración base de sistemas Linux 
 - **Remote origin:** `ansible-common` (configurar según corresponda)
 
 ## Pendientes
+- **Sistema:** Issue #3 corregida — hostname usa `common_hostname` con fallback `inventory_hostname`, sincroniza `/etc/hosts` (127.0.1.1) y verifica hostname/resolución.
 - Configurar remote origin correcto si `estribiyo/ansible-common` no es el destino.
 - Revisar si hay issues abiertas en Forgejo sin SPEC asociada.

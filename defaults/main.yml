@@ -2,6 +2,7 @@ common_locale: "es_ES.UTF-8"
 common_timezone: "Europe/Madrid"
 common_keymap: "es"
 common_fontface: "Terminus"
+common_hostname: "{{ inventory_hostname }}"
 common_disks: []
 kbd_version: "2.7-rc1"
 kbd_tarball_url: "https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-{{ kbd_version }}.tar.gz"
