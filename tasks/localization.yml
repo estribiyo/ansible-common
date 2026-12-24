@@ -50,7 +50,7 @@
   register: localectl_output
   when:
     - keymaps_stat.stat.exists
-    - not (localectl_status_before.stdout | default('') | search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
+    - not (localectl_status_before.stdout | default('') | regex_search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
 
 - name: Debug localectl output
   debug:
