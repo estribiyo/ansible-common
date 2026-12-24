@@ -39,10 +39,18 @@
     - not keymaps_stat.stat.exists
     - not ansible_check_mode
 
+- name: Capture current localectl status
+  ansible.builtin.command: localectl status
+  register: localectl_status_before
+  changed_when: false
+  when: keymaps_stat.stat.exists
+
 - name: Set keymap using localectl
   command: localectl set-keymap "{{ common_keymap }}"
   register: localectl_output
-  when: keymaps_stat.stat.exists
+  when:
+    - keymaps_stat.stat.exists
+    - not (localectl_status_before.stdout | default('') | search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
 
 - name: Debug localectl output
   debug:
@@ -85,7 +93,9 @@
 
 - name: Set keymap to "{{ common_keymap }}" using localectl
   command: localectl set-keymap "{{ common_keymap }}"
-  when: common_keymap is defined and common_keymap not in localectl_status.stdout
+  when:
+    - common_keymap is defined
+    - not (localectl_status.stdout | default('') | search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
   changed_when: true
 
 - name: Ensure keymap is set correctly
@@ -104,6 +114,7 @@
 - name: Verify fallback keyboard layout by checking /etc/default/keyboard
   shell: 'cat /etc/default/keyboard | grep XKBLAYOUT | cut -d''='' -f2 | sed ''s/"//g'''
   register: fallback_kbdlayout
+  changed_when: false
   when: keymaps.stdout is defined and keymaps.stdout | length > 0
 
 - name: Assert that the fallback keymap is set correctly

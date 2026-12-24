@@ -4,6 +4,14 @@
     update_cache: true
     autoremove: true
     cache_valid_time: 86400
+  environment:
+    LC_ALL: C
+    LANG: C
+  register: apt_upgrade
+  changed_when: >-
+    (apt_upgrade.stdout | default('')) is search(
+      '(?:[1-9][0-9]* (?:packages? )?upgraded|[1-9][0-9]* newly installed|[1-9][0-9]* to remove)'
+    )
 
 - name: Install packages
   apt:
