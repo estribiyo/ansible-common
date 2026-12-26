@@ -95,7 +95,7 @@
   command: localectl set-keymap "{{ common_keymap }}"
   when:
     - common_keymap is defined
-    - not (localectl_status.stdout | default('') | search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
+    - not (localectl_status.stdout | default('') | regex_search('(?m)^[ \\t]*VC Keymap:[ \\t]*' ~ (common_keymap | regex_escape) ~ '[ \\t]*$'))
   changed_when: true
 
 - name: Ensure keymap is set correctly
